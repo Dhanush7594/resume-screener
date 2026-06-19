@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Screener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">&#128196;</span><span>ResumeScreener</span></div>
+  </nav>
+  <main class="container">
+    <div class="hero">
+      <h1>Resume Screener</h1>
+      <p>Upload resumes and a job description &mdash; get ranked candidates instantly</p>
+    </div>
+    <form id="screeningForm">
+      <div class="card">
+        <h2>Step 1 &mdash; Upload Resumes</h2>
+        <div class="upload-area" id="uploadArea" tabindex="0" role="button">
+          <div class="upload-icon">&#8679;</div>
+          <p>Drag and drop resumes here or <label for="resumeInput" class="link">browse files</label></p>
+          <p class="hint">Supports PDF, DOC, DOCX &mdash; up to 20 files, 10 MB each</p>
+          <input type="file" id="resumeInput" multiple accept=".pdf,.doc,.docx" hidden>
+        </div>
+        <div id="fileList" class="file-list"></div>
+      </div>
+      <div class="card">
+        <h2>Step 2 &mdash; Job Description</h2>
+        <textarea id="jdInput" placeholder="Paste the job description here..." rows="8"></textarea>
+        <div class="jd-upload">
+          <span>or upload a JD document</span>
+          <input type="file" id="jdFile" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+      <button class="btn-primary" id="analyzeBtn" type="submit">
+        <span id="btnText">Analyze &amp; Rank Candidates</span>
+        <span id="btnLoader" class="hidden">Analyzing... please wait</span>
+      </button>
+      <div id="errorBox" class="error-box hidden" role="alert"></div>
+    </form>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

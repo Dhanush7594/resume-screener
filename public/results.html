@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Rankings | Resume Screener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span>&#128196;</span><span>ResumeScreener</span></div>
+    <a class="btn-back" href="/">New screening</a>
+  </nav>
+  <main class="container results-container">
+    <div class="results-header">
+      <div><h1>Candidate Rankings</h1><p class="muted">Results are ordered by overall job fit.</p></div>
+      <div class="results-actions">
+        <input id="searchInput" type="search" placeholder="Search candidates">
+        <select id="sortSelect" aria-label="Sort candidates">
+          <option value="desc">Highest score</option>
+          <option value="asc">Lowest score</option>
+          <option value="name">Candidate name</option>
+        </select>
+        <a class="btn-export" id="exportBtn">Export CSV</a>
+      </div>
+    </div>
+    <div id="statsRow" class="stats-row"></div>
+    <div id="errorBox" class="error-box hidden"></div>
+    <div id="candidateList" class="candidate-list"><div class="loading-state">Loading rankings...</div></div>
+  </main>
+  <script src="results.js"></script>
+</body>
+</html>
